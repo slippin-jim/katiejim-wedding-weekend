@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Landing</title>
+  <meta name="description" content="Choose an image to view fullscreen." />
+  <link rel="preload" as="image" href="images/For_Friends.jpg" />
+  <link rel="preload" as="image" href="images/For_Family.jpg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="landing">
+  <main class="container">
+    <a class="card" href="page2.html" aria-label="Open image one fullscreen">
+        <img src="images/For_Family.jpg" alt="Open For Family fullscreen" class="thumb" loading="eager" decoding="async" />
+    </a>
+    
+    <a class="card" href="https://www.zola.com/wedding/katie-fletcher-and-jim-mcnamara/event" aria-label="Go to zola schedule">
+        <img src="images/For_Friends.jpg" alt="Open For Friends fullscreen" class="thumb" loading="eager" decoding="async" />
+    </a>
+  </main>
+
+  <script src="scripts.js" defer></script>
+</body>
+</html>

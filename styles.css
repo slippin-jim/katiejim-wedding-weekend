@@ -1,0 +1,60 @@
+/* Reset-ish */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+img { display: block; max-width: 100%; height: auto; }
+
+/* White backgrounds on all pages */
+body { background: #fff; color: #111; font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; }
+
+/* Page 1 layout: two items, evenly spaced and centered */
+body.landing {
+  min-height: 100svh; /* mobile-safe viewport height */
+  display: grid;
+  place-items: center;
+}
+
+.container {
+  width: min(100%, 1100px);
+  padding: 24px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 4vw, 40px);
+  align-items: center;
+}
+
+.card {
+  display: block;
+  text-decoration: none;
+  outline-offset: 4px;
+}
+
+/* Thumbnails scale responsively without cropping */
+.thumb {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+
+/* Stack vertically on narrow screens */
+@media (max-width: 640px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Fullscreen image pages */
+body.fullscreen { min-height: 100svh; }
+
+.fullscreen-image {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;   /* show entire image, no cropping */
+  object-position: center;
+  background: #fff;      /* white borders if aspect ratio differs */
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
